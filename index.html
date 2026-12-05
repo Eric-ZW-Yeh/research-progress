@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="葉宗瑋的公開研究進度、論文與學術發表紀錄。">
+<title>研究進度儀表板｜葉宗瑋</title>
+<style>
+:root{color-scheme:light;--navy:#0f2c4c;--ink:#24374a;--muted:#54677c;--line:#d7e2ec;--paper:#fff;--bg:#f8fafc;--serif:Georgia,"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:Inter,"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;font-family:var(--sans)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #4676bb;outline-offset:3px}h1,h2,p{margin:0}.shell{width:min(1200px,calc(100% - 7vw));margin:auto}.mast{background:var(--navy);color:#f3f7fb}.mast .shell{display:flex;align-items:center;justify-content:space-between;min-height:57px;gap:1rem}.brand{font:600 1.04rem var(--serif)}.mast a{color:#e7f0fc;text-decoration:none;font-size:.9rem}.mast a:hover{text-decoration:underline}
+.hero{padding:clamp(34px,6vw,67px) 0 25px}.hero h1{font:600 clamp(2.5rem,6vw,4.8rem)/1.14 var(--serif);color:var(--navy);letter-spacing:-.045em}.hero p{margin-top:.75rem;color:var(--muted)}.rule{height:3px;width:56px;background:#466b91;margin-top:1.15rem}
+.overview{padding:1rem 0 1.65rem;border-block:1px solid var(--line);display:grid;grid-template-columns:minmax(210px,1fr) minmax(340px,2fr);gap:2.3rem;align-items:center}.overview h2,.catalog h2{font:650 1.55rem/1.36 var(--serif);color:var(--navy)}.overview p{margin-top:4px;color:var(--muted);font-size:.9rem}.legend{display:grid;gap:5px}.bar{display:grid;grid-template-columns:91px minmax(0,1fr) 26px;gap:10px;align-items:center;padding:.16rem .32rem;border:0;background:none;text-align:left;color:var(--ink);font-size:.86rem;min-height:28px}.bar:hover,.bar[aria-pressed=true]{background:#e7eef6;color:var(--navy)}.rail{height:8px;background:#e1e9f2;display:block}.rail b{display:block;height:100%;background:var(--bar)}.bar-count{text-align:right;font:600 1.04rem Georgia,serif}
+.catalog{padding-top:2rem}.catalog-header{display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:.85rem}.catalog-header p{color:var(--muted);font-size:.88rem;margin-top:4px}.search{display:grid;gap:.2rem;color:var(--muted);font-size:.85rem;min-width:min(100%,314px)}input{padding:.45rem .65rem;color:var(--navy);border:1px solid #aebed0;background:white;border-radius:4px;width:100%}.table-wrap{background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--navy);overflow-x:auto}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;vertical-align:top;padding:.75rem .78rem;overflow-wrap:anywhere}th{color:var(--navy);background:#edf2f8;font-size:.87rem}td{border-top:1px solid var(--line);font-size:.92rem}th:first-child{width:44%}th:nth-child(2){width:22%}th:nth-child(3){width:23%}th:nth-child(4){width:11%}tbody tr:hover{background:#f4f8fc}.title{color:var(--navy);font:650 clamp(.96rem,1.75vw,1.15rem)/1.4 var(--serif)}.badge{display:inline-block;color:var(--navy);background:#edf2f7;border-left:2px solid var(--bar);padding:.05rem .40rem;font-size:.84rem;font-weight:680;white-space:nowrap}.journal{display:block;color:var(--muted);margin-top:.32rem;line-height:1.35}.paper-link{display:inline-flex;align-items:center;padding:.19rem .48rem;border:1px solid #fecdd3;border-radius:5px;color:#a61d36;background:#fff1f2;text-decoration:none;font-size:.86rem;font-weight:650;white-space:nowrap}.paper-link:hover{background:#ffe4e9}.empty{color:var(--muted)}.footer{border-top:1px solid var(--line);padding:1rem 0 1.45rem;margin-top:2rem;color:var(--muted);font-size:.88rem}
+@media(max-width:680px){.shell{width:calc(100% - 29px)}.overview{grid-template-columns:minmax(0,1fr);gap:.6rem}.catalog{padding-top:1.25rem}table,tbody,tr,td{display:block}thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}tbody tr{padding:.55rem .71rem;border-top:1px solid var(--line)}td{padding:.21rem 0;border:0}td:not(:first-child):not(:empty)::before{content:attr(data-label);display:inline-block;margin-right:.45rem;font-size:.79rem;color:var(--muted)}td:nth-child(4):has(.empty),td:nth-child(3):has(.empty){display:none}.journal{display:inline;margin-left:.4rem}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="shell"><span class="brand">Zong-Wei Yeh</span><a href="#papers">公開論文</a></div></header>
+<main class="shell">
+<section class="hero"><h1>研究進度儀表板</h1><div class="rule" aria-hidden="true"></div><p>公開論文、期刊進度與學術發表紀錄。</p></section>
+<section class="overview" aria-labelledby="status-title"><div><h2 id="status-title">論文狀態</h2><p>選取狀態篩選，可再按一次取消。</p></div><div id="legend" class="legend"></div></section>
+<section id="papers" class="catalog" aria-labelledby="paper-title"><div class="catalog-header"><div><h2 id="paper-title">公開論文</h2><p id="result" role="status"></p></div><label class="search">搜尋<input id="search" type="search" placeholder="論文、期刊、會議或 seminar"></label></div>
+<div class="table-wrap"><table aria-label="公開論文"><thead><tr><th scope="col">論文</th><th scope="col">公開狀態與期刊</th><th scope="col">發表紀錄</th><th scope="col">連結</th></tr></thead><tbody id="rows"></tbody></table></div><noscript><p>請開啟 JavaScript 查看公開論文。</p></noscript></section>
+</main>
+<footer class="shell footer">公開紀錄 · 2026/12/05</footer>
+<script type="application/json" id="papers-data">[["What drives jumps in the secured overnight financing rate? Evidence from the arbitrage-free Nelson–Siegel model with jump diffusion","published","Pacific-Basin Finance Journal · 2024","","https://www.sciencedirect.com/science/article/abs/pii/S0927538X24001434"],["Delta Hedging in the USD/JPY Options Market: Insights from Implied Stochastic Volatility","published","Management Review · 2024","","https://www.management-review.org/en/all-issues/articles/implied-stochastic-volatility-in-usd-jpy"],["The Carbon Policy Paradox: Divergent Impacts of Short-term vs. Long-term Policies","conference","","EFMA Annual Meeting · 2025","https://www.efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2025-Greece/accepted%20papers/C.php"],["Volatility Decay and Arbitrage in Leveraged ETFs: Evidence from the US and Japan","working","","","https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5421274"],["The Price of Weather: Unspanned ENSO Risk in Commodity Futures","working","","","https://olifang.github.io/research/"],["Margin Surcharges on Out-of-the-Money TAIEX Options: Design, Verification, and Evaluation","conference","","New Futures · 2026","https://event.ctee.com.tw/2026newfutures-forum-40724"]]</script>
+<script>
+"use strict";
+const status = {
+  published: ["期刊刊登", "#4d7884"], conference: ["公開議程", "#9b6434"],
+  working: ["公開工作論文", "#1a426d"],
+};
+const data = JSON.parse(document.getElementById("papers-data").textContent);
+const legend = document.getElementById("legend");
+const search = document.getElementById("search");
+let selected = "";
+function make(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function cell(label, ...values) {
+  const node = make("td");
+  node.dataset.label = label;
+  node.append(...values);
+  return node;
+}
+function paperLink(title, href) {
+  if (!href) return make("span", "—", "empty");
+  const link = make("a", "查看", "paper-link");
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label", "查看 " + title);
+  return link;
+}
+function draw() {
+  const query = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const filtered = data.filter(paper => (!selected || paper[1] === selected) &&
+    query.every(term => [paper[0], status[paper[1]][0], paper[2], paper[3]].join(" ").toLowerCase().includes(term)));
+  document.getElementById("result").textContent = "顯示 " + filtered.length + " / " + data.length + " 篇";
+  for (const button of legend.children) button.setAttribute("aria-pressed", button.dataset.status === selected);
+  const rows = filtered.map(([title, stage, journal, venues, href]) => {
+    const [statusLabel, color] = status[stage];
+    const badge = make("span", statusLabel, "badge");
+    badge.style.setProperty("--bar", color);
+    const metadata = journal ? make("span", journal, "journal") : "";
+    const row = make("tr");
+    row.append(cell("論文", make("span", title, "title")), cell("狀態", badge, metadata),
+      cell("發表紀錄", venues || make("span", "—", "empty")), cell("連結", paperLink(title,href)));
+    return row;
+  });
+  if (!rows.length) {
+    const row = make("tr");
+    const message = make("td", "沒有符合條件的論文。", "empty");
+    message.colSpan = 4;
+    row.append(message);
+    rows.push(row);
+  }
+  document.getElementById("rows").replaceChildren(...rows);
+}
+const counts = Object.keys(status).map(key => [key, data.filter(paper => paper[1] === key).length]);
+const maximum = Math.max(1, ...counts.map(([,count]) => count));
+for (const [key, count] of counts) {
+  if (!count) continue;
+  const [label, color] = status[key];
+  const button = make("button", "", "bar");
+  button.type = "button";
+  button.dataset.status = key;
+  button.addEventListener("click", () => { selected = key === selected ? "" : key; draw(); });
+  const rail = make("span", "", "rail");
+  rail.setAttribute("aria-hidden","true");
+  const fill = make("b");
+  fill.style.width = (count / maximum * 100) + "%";
+  fill.style.setProperty("--bar", color);
+  rail.append(fill);
+  button.append(make("span", label), rail, make("span", String(count), "bar-count"));
+  legend.append(button);
+}
+search.addEventListener("input", draw);
+draw();
+</script>
+</body>
+</html>
